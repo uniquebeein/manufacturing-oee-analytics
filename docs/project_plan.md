@@ -62,7 +62,7 @@ Duplicate downtime events, overlapping stops on the same machine, start and end 
 * Data-quality checks written **in SQL**, run on raw and on clean data; cleaning in SQL.
 * Deliverables: generator, `sql/schema.sql`, `sql/checks/`, data dictionary, DQ report.
 
-### Stage 2 — SQL analysis
+### Stage 2 — SQL analysis ✅
 * **OEE** = availability × performance × quality, by plant, line, machine, shift and week.
 * **Six big losses**: where planned time turns into lost time.
 * **Downtime Pareto** with cumulative share (window functions).
@@ -71,7 +71,7 @@ Duplicate downtime events, overlapping stops on the same machine, start and end 
 * **SPC**: X̄-R control limits and detection of out-of-control signals (Western Electric
   rules) with window functions — shows the tool wear before the breakdown.
 * A notebook that runs the SQL, plots results and states findings and recommendations.
-* Deliverables: `sql/analysis/*.sql`, notebook, figures, KPI definitions.
+* Deliverables: `sql/analysis/*.sql`, notebook, figures, KPI definitions — findings in the README.
 
 ### Stage 3 — Tableau dashboard & publishing
 * SQL marts exported to CSV (Tableau Public reads files, not databases).

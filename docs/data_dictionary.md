@@ -7,6 +7,7 @@ The database `data/plant.duckdb` has three schemas:
 | `raw` | the MES / ERP export loaded **as is**: CSV files from `data/raw/`, explicit types, no fixes |
 | `core` | the same tables **cleaned**, with primary keys, foreign keys, `NOT NULL` and `CHECK` rules |
 | `meta` | `dq_results`: the data-quality checks, run on `raw` and on `core` |
+| `analysis` | views for OEE, losses, reliability, quality and SPC — see [KPI definitions](kpi_definitions.md) |
 
 Table names are the same in `raw` and `core`, so every data-quality check runs unchanged on both.
 Columns that exist in `core` only are marked **core**.
@@ -140,6 +141,8 @@ planned time  = 480 − 30 (break) − planned maintenance             productio
 run time      = planned time − unplanned stops                     downtime_events, is_planned = false
 availability  = run time / planned time
 performance   = ideal_cycle_s × total_count / run time             routings.ideal_cycle_s
-quality       = good_count / total_count
+quality       = ideal_cycle_s × good_count / (ideal_cycle_s × total_count)
 OEE           = availability × performance × quality
 ```
+
+Full definitions: [KPI definitions](kpi_definitions.md).

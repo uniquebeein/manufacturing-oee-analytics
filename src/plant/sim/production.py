@@ -44,7 +44,10 @@ def material_batches(cfg: SimulationConfig, working_days: list[pd.Timestamp], rn
 
     Line A machines steel bar (a batch lasts ~3 working days), line B assembles component kits
     (~2 days). Line C tests what line B made, so it has no material batch of its own.
+    In the bad-supplier window, SUP-03 delivers most of the steel bar (it won a larger share of
+    the orders) - so its defective batches reach production often enough to matter.
     """
+    bad_sup, bad_from, bad_to = ref.BAD_SUPPLIER
     plans = {
         "A": (["SUP-01", "SUP-02", "SUP-03"], [0.40, 0.25, 0.35], 3, "Steel bar"),
         "B": (["SUP-04", "SUP-05"], [0.6, 0.4], 2, "Components kit"),
@@ -55,10 +58,14 @@ def material_batches(cfg: SimulationConfig, working_days: list[pd.Timestamp], rn
         for i in range(0, len(working_days), days_per_batch):
             n += 1
             first_use = working_days[i]
+            received = first_use - pd.Timedelta(days=int(rng.integers(1, 6)))
+            p = weights
+            if bad_sup in suppliers and pd.Timestamp(bad_from) <= received <= pd.Timestamp(bad_to):
+                p = [0.8 if s == bad_sup else 0.2 / (len(suppliers) - 1) for s in suppliers]
             batch_id = f"BT{n:05d}"
             rows.append({
-                "batch_id": batch_id, "supplier_id": rng.choice(suppliers, p=weights), "material": material,
-                "received_date": (first_use - pd.Timedelta(days=int(rng.integers(1, 6)))).date(),
+                "batch_id": batch_id, "supplier_id": rng.choice(suppliers, p=p), "material": material,
+                "received_date": received.date(),
                 "quantity_kg": round(float(rng.uniform(800, 1500)), 1),
             })
             for d in working_days[i:i + days_per_batch]:

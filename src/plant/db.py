@@ -1,8 +1,9 @@
 """Build the DuckDB database from the raw CSV export and run the data-quality checks.
 
-raw  : the export loaded as is (sql/raw/load_raw.sql)
-core : the clean model with keys and rules (sql/schema.sql), filled by sql/clean/*.sql
-meta : the data-quality results
+raw      : the export loaded as is (sql/raw/load_raw.sql)
+core     : the clean model with keys and rules (sql/schema.sql), filled by sql/clean/*.sql
+meta     : the data-quality results
+analysis : views for OEE, losses, reliability, quality and SPC (sql/analysis/*.sql)
 """
 from __future__ import annotations
 
@@ -77,7 +78,14 @@ def build_database(raw_dir: str | Path, db_path: str | Path) -> pd.DataFrame:
         con.execute("CREATE SCHEMA meta")
         con.register("dq", result)
         con.execute("CREATE TABLE meta.dq_results AS SELECT * FROM dq")
+        build_analysis(con)
     return result
+
+
+def build_analysis(con: duckdb.DuckDBPyConnection) -> None:
+    """Create (or replace) the analysis views on top of core."""
+    for f in sorted((SQL_DIR / "analysis").glob("*.sql")):
+        run_sql_file(con, f)
 
 
 def row_counts(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:

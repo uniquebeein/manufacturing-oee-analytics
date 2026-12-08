@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data sample db test all
+.PHONY: setup data sample db notebook test all
 
 setup:            ## create virtualenv and install the project in editable mode
 	python3 -m venv .venv
@@ -17,7 +17,10 @@ sample:           ## two weeks of data -> data/sample/ (small, versioned in git)
 db:               ## load raw -> DuckDB, clean into core, run checks -> data/plant.duckdb + DQ report
 	$(PY) scripts/build_db.py --raw data/raw --db data/plant.duckdb
 
-all: data db      ## everything from scratch
+notebook:         ## run the analysis notebook (SQL views -> charts in reports/figures/)
+	cd notebooks && ../$(PY) -m jupyter nbconvert --to notebook --execute --inplace 01_oee_analysis.ipynb
+
+all: data db notebook   ## everything from scratch
 
 test:             ## run unit tests
 	$(PY) -m pytest -q

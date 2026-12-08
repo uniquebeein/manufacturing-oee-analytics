@@ -73,10 +73,12 @@ Duplicate downtime events, overlapping stops on the same machine, start and end 
 * A notebook that runs the SQL, plots results and states findings and recommendations.
 * Deliverables: `sql/analysis/*.sql`, notebook, figures, KPI definitions — findings in the README.
 
-### Stage 3 — Tableau dashboard & publishing
+### Stage 3 — Tableau dashboard & publishing ✅
 * SQL marts exported to CSV (Tableau Public reads files, not databases).
 * Three dashboards: **Plant OEE overview** · **Downtime & losses** · **Quality & SPC**.
 * Published on Tableau Public; README in the same style as the baggage-flow project.
+* Deliverables: `sql/marts/marts.sql`, `tableau/plant_oee_dashboard.twb`,
+  [build guide](tableau_dashboard.md), live dashboard linked from the README.
 
 After each stage: stop, review, explain.
 

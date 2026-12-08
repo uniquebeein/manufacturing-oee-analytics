@@ -1,0 +1,11 @@
+reason_code,description,category,loss_type,is_planned
+BRK_MECH,Breakdown - mechanical,Breakdown,Equipment failure,False
+BRK_ELEC,Breakdown - electrical,Breakdown,Equipment failure,False
+CHANGEOVER,Product changeover,Setup,Setup and adjustments,False
+STARTUP,Start-up after weekend,Setup,Setup and adjustments,False
+TOOL_CHANGE,Tool / wheel change,Setup,Setup and adjustments,False
+QUAL_CHECK,Quality check and adjustment,Quality,Setup and adjustments,False
+MINOR_STOP,"Minor stop (jam, sensor)",Minor stop,Idling and minor stops,False
+MAT_SHORT,Material shortage,External,Idling and minor stops,False
+UNKNOWN,Reason not entered,Unknown,Unknown,False
+PM,Planned maintenance,Planned,Planned stop,True

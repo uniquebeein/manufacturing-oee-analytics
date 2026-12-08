@@ -1,0 +1,4 @@
+line_id,line_name,process
+A,Line A - Machining,Turning and grinding of valve bodies
+B,Line B - Assembly,"Assembly, press-fit and laser marking"
+C,Line C - Testing,End-of-line leak test and packing

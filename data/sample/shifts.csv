@@ -1,0 +1,4 @@
+shift_code,shift_name,start_time,end_time,planned_break_min
+M,Morning,06:00,14:00,30
+A,Afternoon,14:00,22:00,30
+N,Night,22:00,06:00,30

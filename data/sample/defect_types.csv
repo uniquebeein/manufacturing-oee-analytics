@@ -1,0 +1,7 @@
+defect_code,description,line_id
+DIM_OOT,Diameter out of tolerance,A
+SURFACE,Surface damage,A
+BURR,Burr,A
+ASSEMBLY_FAIL,Missing or misfit component,B
+MARKING,Unreadable marking,B
+LEAK_FAIL,Leak test failed,C

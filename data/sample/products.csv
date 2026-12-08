@@ -1,0 +1,7 @@
+product_id,description,family,line_id,nominal_mm,lsl_mm,usl_mm
+VB-100,Valve body 100,VALVE_BODY,A,12.0,11.99,12.01
+VB-200,Valve body 200,VALVE_BODY,A,14.0,13.99,14.01
+VB-300,Valve body 300,VALVE_BODY,A,16.0,15.99,16.01
+AS-100,Valve assembly 100,ASSEMBLY,B,,,
+AS-200,Valve assembly 200,ASSEMBLY,B,,,
+AS-300,Valve assembly 300,ASSEMBLY,B,,,

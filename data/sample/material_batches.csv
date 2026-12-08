@@ -1,0 +1,9 @@
+batch_id,supplier_id,material,received_date,quantity_kg
+BT00001,SUP-03,Steel bar,2025-12-29,1401.0
+BT00002,SUP-03,Steel bar,2026-01-04,865.9
+BT00003,SUP-03,Steel bar,2026-01-08,1350.2
+BT00004,SUP-04,Components kit,2025-12-29,1115.3
+BT00005,SUP-04,Components kit,2026-01-05,1250.7
+BT00006,SUP-05,Components kit,2026-01-03,1110.4
+BT00007,SUP-04,Components kit,2026-01-11,844.7
+BT00008,SUP-05,Components kit,2026-01-11,1242.2

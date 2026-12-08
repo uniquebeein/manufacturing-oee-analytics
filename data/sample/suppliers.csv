@@ -1,0 +1,6 @@
+supplier_id,supplier_name,country,material
+SUP-01,Supplier 01,CZ,Steel bar
+SUP-02,Supplier 02,DE,Steel bar
+SUP-03,Supplier 03,PL,Steel bar
+SUP-04,Supplier 04,CZ,Components kit
+SUP-05,Supplier 05,SK,Components kit

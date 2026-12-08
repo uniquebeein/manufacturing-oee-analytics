@@ -16,25 +16,28 @@ measurements of a critical dimension against specification limits.
 
 | Line | Process | Machines |
 |---|---|---|
-| A | machining (turning → grinding → washing) | 4 |
-| B | assembly | 4 |
+| A | machining (turning → grinding) | 4 |
+| B | assembly, press-fit, laser marking | 4 |
 | C | end-of-line testing | 3 |
 
 Shifts: morning 06–14, afternoon 14–22, night 22–06.
 
-## Data model (planned)
+## Data model
+
+Built in stage 1 — full column list in the [data dictionary](data_dictionary.md). The same table
+names exist in schema `raw` (export as is) and `core` (cleaned, with keys and rules).
 
 | Table | Grain | Content |
 |---|---|---|
-| `dim_line`, `dim_machine` | line / machine | process, machine type, install year |
-| `dim_product` | part number | ideal cycle time, nominal size, specification limits |
-| `dim_shift`, `dim_date` | shift / day | shift times, calendar, holidays |
-| `dim_downtime_reason` | reason code | category (breakdown, changeover, minor stop, material shortage, quality, planned maintenance), planned flag |
-| `dim_defect_type`, `dim_supplier` | defect / supplier | defect families, material suppliers |
-| `fact_production_run` | machine × shift × product | planned time, run time, total count, good count |
-| `fact_downtime_event` | one stop | machine, start, end, reason |
-| `fact_scrap` | run × defect | scrapped quantity, material batch |
-| `fact_measurement` | one measured part | critical dimension, subgroup of 5 for SPC |
+| `lines`, `machines` | line / machine | process, machine type, install year |
+| `products`, `routings` | part number / part × machine type | specification limits; ideal cycle time |
+| `shifts`, `calendar` | shift / day | shift times, working days, holidays |
+| `downtime_reasons` | reason code | category, OEE loss type, planned flag |
+| `defect_types`, `suppliers`, `material_batches` | defect / supplier / batch | defect families, material suppliers, goods receipt |
+| `production_runs` | machine × shift | product, batch, planned minutes, total count, good count |
+| `downtime_events` | one stop | machine, start, end, reason |
+| `scrap` | run × defect | scrapped quantity |
+| `measurements` | one measured part | critical diameter, subgroup of 5 for SPC |
 
 ## Patterns hidden in the data (to be discovered in the analysis)
 
@@ -47,15 +50,16 @@ Shifts: morning 06–14, afternoon 14–22, night 22–06.
 
 ## Data-quality issues injected on purpose
 
-Duplicate downtime events, overlapping stops on the same machine, negative durations,
-missing reason codes, good count higher than total count, inconsistent machine codes.
+Duplicate downtime events, overlapping stops on the same machine, start and end swapped
+(negative durations), missing reason codes, hand-typed machine ids, PLC counter resets
+(good count higher than total count), missing counters, measurements in micrometres.
 
 ## Stages
 
-### Stage 1 — data generation & database
+### Stage 1 — data generation & database ✅
 * Python generator for the plant (reproducible with a seed).
 * SQL schema (DDL) with primary and foreign keys; load into the database.
-* Data-quality checks written **in SQL**; cleaning views.
+* Data-quality checks written **in SQL**, run on raw and on clean data; cleaning in SQL.
 * Deliverables: generator, `sql/schema.sql`, `sql/checks/`, data dictionary, DQ report.
 
 ### Stage 2 — SQL analysis
@@ -83,16 +87,20 @@ After each stage: stop, review, explain.
 * **Python:** pandas, NumPy, duckdb, matplotlib; Jupyter notebook; pytest.
 * **Tableau:** Tableau Public (Desktop Public Edition).
 
-## Planned structure
+## Structure
 
 ```text
-src/plant_sim/        data generator
+src/plant/sim/        data generator
+src/plant/db.py       database build, checks, report
+sql/raw/              load the CSV export
 sql/schema.sql        tables, keys
+sql/clean/            cleaning
 sql/checks/           data-quality checks
 sql/analysis/         OEE, losses, Pareto, MTBF/MTTR, scrap, SPC
 sql/marts/            tables for Tableau
 notebooks/            analysis walkthrough
 data/                 generated data (not versioned) + small sample
+reports/              data-quality report
 tableau/              workbook
 docs/                 plan, data dictionary, KPI definitions
 tests/                generator invariants, checks pass on clean data

@@ -27,3 +27,6 @@ data/marts/*
 .DS_Store
 .idea/
 .vscode/
+
+# answer key of the simulation (injected problems, true speeds) - kept out of the sample
+data/**/_truth/

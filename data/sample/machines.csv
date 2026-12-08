@@ -1,0 +1,12 @@
+machine_id,line_id,machine_type,description,install_year
+A-TU-01,A,TURNING,CNC lathe 1,2016
+A-TU-02,A,TURNING,CNC lathe 2,2019
+A-GR-01,A,GRINDING,Cylindrical grinder 1,2015
+A-GR-02,A,GRINDING,Cylindrical grinder 2,2018
+B-AS-01,B,ASSEMBLY,Assembly station 1,2020
+B-AS-02,B,ASSEMBLY,Assembly station 2,2017
+B-PR-01,B,PRESS,Press-fit station,2020
+B-LM-01,B,LASER,Laser marking,2021
+C-TB-01,C,TEST,Leak test bench 1,2018
+C-TB-02,C,TEST,Leak test bench 2,2022
+C-PK-01,C,PACKING,Packing station,2019

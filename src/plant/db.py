@@ -4,6 +4,7 @@ raw      : the export loaded as is (sql/raw/load_raw.sql)
 core     : the clean model with keys and rules (sql/schema.sql), filled by sql/clean/*.sql
 meta     : the data-quality results
 analysis : views for OEE, losses, reliability, quality and SPC (sql/analysis/*.sql)
+mart     : flat tables for Tableau (sql/marts/marts.sql), exported to CSV by export_marts()
 """
 from __future__ import annotations
 
@@ -86,6 +87,22 @@ def build_analysis(con: duckdb.DuckDBPyConnection) -> None:
     """Create (or replace) the analysis views on top of core."""
     for f in sorted((SQL_DIR / "analysis").glob("*.sql")):
         run_sql_file(con, f)
+    run_sql_file(con, SQL_DIR / "marts" / "marts.sql")
+
+
+def export_marts(db_path: str | Path, out_dir: str | Path) -> pd.DataFrame:
+    """Write every view of schema mart to <out_dir>/<name>.csv. Returns name and row count."""
+    out_dir = Path(out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    with duckdb.connect(str(db_path), read_only=True) as con:
+        names = [r[0] for r in con.execute(
+            "SELECT view_name FROM duckdb_views() WHERE schema_name = 'mart' ORDER BY view_name").fetchall()]
+        for name in names:
+            path = out_dir / f"{name}.csv"
+            con.execute(f"COPY (SELECT * FROM mart.{name}) TO '{path.as_posix()}' (HEADER, DELIMITER ',')")
+            rows.append((name, con.execute(f"SELECT COUNT(*) FROM mart.{name}").fetchone()[0]))
+    return pd.DataFrame(rows, columns=["mart", "rows"])
 
 
 def row_counts(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:

@@ -93,8 +93,8 @@ the checks find **exactly** the injected rows and the cleaning repairs them.
 
 ```bash
 make setup   # virtualenv + dependencies
-make all     # generate data, build data/plant.duckdb, run the analysis notebook
-make test    # 32 tests
+make all     # generate data, build data/plant.duckdb, run the notebook, export Tableau marts
+make test    # 37 tests
 ```
 
 A two-week sample of the export is in [`data/sample/`](data/sample).
@@ -110,8 +110,9 @@ sql/schema.sql        core tables: keys and rules
 sql/clean/            cleaning: one file per table
 sql/checks/           data-quality checks (raw vs core)
 sql/analysis/         OEE, losses, Pareto, MTBF / MTTR, quality, SPC (views)
+sql/marts/            flat tables for Tableau, exported to data/marts/*.csv
 notebooks/            analysis walkthrough with charts and findings
-scripts/              generate_data.py, build_db.py
+scripts/              generate_data.py, build_db.py, export_marts.py
 docs/                 project plan, data dictionary, KPI definitions
 reports/              data-quality report, figures
 tests/                generator invariants, checks and cleaning, analysis results

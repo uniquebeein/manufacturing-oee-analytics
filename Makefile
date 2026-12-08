@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data sample db notebook test all
+.PHONY: setup data sample db notebook marts test all
 
 setup:            ## create virtualenv and install the project in editable mode
 	python3 -m venv .venv
@@ -20,7 +20,10 @@ db:               ## load raw -> DuckDB, clean into core, run checks -> data/pla
 notebook:         ## run the analysis notebook (SQL views -> charts in reports/figures/)
 	cd notebooks && ../$(PY) -m jupyter nbconvert --to notebook --execute --inplace 01_oee_analysis.ipynb
 
-all: data db notebook   ## everything from scratch
+marts:            ## Tableau tables -> data/marts/*.csv
+	$(PY) scripts/export_marts.py
+
+all: data db notebook marts   ## everything from scratch
 
 test:             ## run unit tests
 	$(PY) -m pytest -q
